@@ -52,18 +52,20 @@ Get the base model, encoder, and VAE from [CircleStone Labs](https://huggingface
 
 ## Workflows
 
-| Folder | Workflow | First input |
+Saved images go to ComfyUI's output directory. Review previews appear in the graph.
+
+| Folder and workflow | Purpose and inputs | Saved output |
 | --- | --- | --- |
-| P-H3 Portraits | 01 – Reference to Master Portrait | A full-body character reference and the character's intended height. |
-| P-H3 Portraits | 02 – Master Portrait to Expression | A framed neutral master and an expression or gesture description. |
-| P-H3 Portraits | 02B – Expression to Clean Face (LaMa) | One opaque expression loaded twice. Paint the eyes and mouth in the second copy with Mask Editor. |
-| P-H3 Portraits | 03 – Expression to Eyes and Mouth | The opaque expression and the matching painted copy. The graph generates the alternate facial states and exports registered RGBA sprites. |
-| P-H3 Portraits | 05 – Character Reference to Wardrobe Edit | A character reference and the garment changes. |
-| P-H3 Editing | 01 – Precise Prompt Edit | A source image, an edit prompt, and a donor image if enabled. |
-| P-H3 Backgrounds | 01 – Prompt to Background | A scene description. Choose the UHD export size and enable the cleanup pass if needed. |
-| P-H3 Backgrounds | 02 – Background + Character + Pose to CG | An environment image, a character reference, and a pose guide if enabled. |
-| Anima SnapRef | 03 – SnapRef – Character Lab | A reference image, reference mode, and a scene prompt. |
-| P-H3 AusBoss | P-H3-Image Generate + Edit v1.1 | An edit image or a text prompt. Turn off **Edit a picture** to generate from text. |
+| **P-H3 Portraits** · 01 – Reference to Master Portrait | Establish a reusable neutral portrait with consistent scale and framing. Load a full-body reference and set the character height and shared camera settings. | A square neutral master for workflow 02, a full-body source image, and a marked height guide for review. |
+| **P-H3 Portraits** · 02 – Master Portrait to Expression | Create an expression or gesture while retaining the master portrait's framing. Load the neutral master, describe the change, and set the batch size for multiple candidates. | One opaque expression PNG per candidate at the master image's dimensions. |
+| **P-H3 Portraits** · 02B – Expression to Clean Face (LaMa) | Prepare a transparent body layer for interchangeable eyes and mouths. Load the same opaque expression twice and paint the visible eyes and mouth on the second copy. LaMa fills the painted regions and ToonOut supplies the shared silhouette. | A transparent clean body, the original expression with the same transparency, and an opaque clean-face preview. |
+| **P-H3 Portraits** · 03 – Expression to Eyes and Mouth | Make blink and speech sprites from one approved expression. Load the original opaque portrait and its matching painted mask. The graph generates closed eyes and two speaking mouth shapes while reusing the default open eyes and closed mouth. | A take of full-portrait variants and references, plus a clean body and aligned RGBA overlays for the eyes and mouth, including the original resting mouth. |
+| **P-H3 Portraits** · 05 – Character Reference to Wardrobe Edit | Change selected garments while keeping the reference pose, character, and framing. Load a character image and describe the clothing change. | An edited portrait PNG at the original image's dimensions. |
+| **P-H3 Editing** · 01 – Precise Prompt Edit | Make a targeted or full-image edit from a prompt. Load a source image, optionally add a donor image, and use the focus crop or a painted mask to limit the edit. | An edited RGB PNG at the original dimensions, with a before-and-after comparison in the graph. |
+| **P-H3 Backgrounds** · 01 – Prompt to Background | Generate a widescreen environment from a text description. Enable the optional cleanup pass to correct visible geometry or object details. | A 16:9 background PNG resized to the selected UHD dimensions, 3840 × 2160 or 7680 × 4320. |
+| **P-H3 Backgrounds** · 02 – Background + Character + Pose to CG | Place a referenced character into an existing environment. Supply a background plate and character reference, with an optional pose guide. Mask Lock lets you preserve the plate outside a painted region. | A scene PNG with the plate's aspect ratio. Mask Lock saves at the plate's original dimensions. |
+| **Anima SnapRef** · 03 – SnapRef – Character Lab | Generate a new composition using a reference for character identity, style, or both. Add a reference in SnapRef, select its mode, and describe the desired scene. | An illustration PNG at the width and height set in the workflow. |
+| **P-H3 AusBoss** · P-H3-Image Generate + Edit v1.1 | Generate from text or edit an existing image with up to seven additional reference images. The prompt writer and 2× SeedVR2 upscale are optional. | A generated or edited image, saved as PNG by default. Edit mode offers a before-and-after comparison. |
 
 For portrait sprites, retain the same source dimensions and placement when preparing the expression and the painted copy. The **Edit export masks** control on workflow 03 opens the editor for the saved take.
 
